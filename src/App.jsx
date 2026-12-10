@@ -14,7 +14,7 @@ function TopBanner() {
   const linkText = "Quero dar o primeiro passo";
 
   return (
-    <div style={{ background: 'var(--pur-dark)', color: 'white', padding: '0.75rem', textAlign: 'center', fontSize: '0.9rem', fontWeight: 500 }}>
+    <div className="top-banner" style={{ background: 'var(--pur-dark)', color: 'white', padding: '0.75rem', textAlign: 'center', fontSize: '0.9rem', fontWeight: 500 }}>
       {text} <a href={wpLink} target="_blank" rel="noopener noreferrer" style={{ color: '#fff', textDecoration: 'underline', fontWeight: 'bold', marginLeft: '10px' }}>{linkText}</a>
     </div>
   );

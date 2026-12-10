@@ -10,7 +10,7 @@ function ArticleView() {
   const { id } = useParams();
   const location = useLocation();
   const initialArticle = location.state?.article;
-  const { language } = useLanguage();
+  const { language, setLanguage } = useLanguage();
   
   const [article, setArticle] = useState(initialArticle || null);
   const [currentLevel, setCurrentLevel] = useState(1);
@@ -42,6 +42,16 @@ function ArticleView() {
 
   const nextImg = () => setCurrentImgIndex(prev => (prev + 1) % images.length);
   const prevImg = () => setCurrentImgIndex(prev => (prev - 1 + images.length) % images.length);
+
+  // Força o idioma global a ser igual ao do artigo atual
+  useEffect(() => {
+    if (article) {
+      const articleLang = article.language || 'en';
+      if (articleLang !== language) {
+        setLanguage(articleLang);
+      }
+    }
+  }, [article, language, setLanguage]);
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -179,7 +189,7 @@ function ArticleView() {
   const neutralText = language === 'es' ? '#FFF9F2' : 'inherit';
 
   return (
-    <div style={{ paddingBottom: '4rem' }}>
+    <div className="editorial-article" style={{ paddingBottom: '4rem' }}>
       <Helmet>
         <title>{article.title} | {language === 'es' ? "El Tiempo de Fluencia | YV Español" : "The Fluency News"}</title>
         <meta name="description" content={levelData?.text?.substring(0, 160) + '...'} />
