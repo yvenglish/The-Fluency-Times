@@ -159,14 +159,14 @@ function Admin() {
   const addVocabulary = (level) => {
     setFormData(prev => ({
       ...prev,
-      levels: { ...prev.levels, [level]: { ...prev.levels[level], vocabulary: [...(prev.levels[level].vocabulary || []), { term: '', meaning: '' }] } }
+      levels: { ...prev.levels, [level]: { ...prev.levels[level], vocabulary: [...(prev.levels[level].vocabulary || []), { term: '', meaning: '', highlight: true }] } }
     }));
   };
 
   const updateVocabulary = (level, vIndex, field, value) => {
     setFormData(prev => {
       const newVocab = [...(prev.levels[level].vocabulary || [])];
-      newVocab[vIndex][field] = value;
+      newVocab[vIndex] = { ...newVocab[vIndex], [field]: value };
       return { ...prev, levels: { ...prev.levels, [level]: { ...prev.levels[level], vocabulary: newVocab } } };
     });
   };
@@ -498,10 +498,16 @@ function Admin() {
                 <div style={{ marginBottom: '1rem' }}>
                   <h4>Vocabulary</h4>
                   {(formData.levels[level].vocabulary || []).map((v, vIdx) => (
-                    <div key={vIdx} style={{ display: 'flex', gap: '10px', marginTop: '10px' }}>
-                      <input className="form-control" placeholder="Term" value={v.term} onChange={e => updateVocabulary(level, vIdx, 'term', e.target.value)} />
-                      <input className="form-control" placeholder="Meaning" value={v.meaning} onChange={e => updateVocabulary(level, vIdx, 'meaning', e.target.value)} />
-                      <button type="button" className="btn btn-outline" style={{ borderColor: '#ef4444', color: '#ef4444', padding: '0 0.8rem' }} onClick={() => removeVocabulary(level, vIdx)}>✕</button>
+                    <div key={vIdx} style={{ marginTop: '10px' }}>
+                      <div style={{ display: 'flex', gap: '10px' }}>
+                        <input className="form-control" placeholder="Term" value={v.term} onChange={e => updateVocabulary(level, vIdx, 'term', e.target.value)} />
+                        <input className="form-control" placeholder="Meaning" value={v.meaning} onChange={e => updateVocabulary(level, vIdx, 'meaning', e.target.value)} />
+                        <button type="button" className="btn btn-outline" style={{ borderColor: '#ef4444', color: '#ef4444', padding: '0 0.8rem' }} onClick={() => removeVocabulary(level, vIdx)}>✕</button>
+                      </div>
+                      <label style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', marginTop: '0.4rem' }}>
+                        <input type="checkbox" checked={v.highlight !== false} onChange={e => updateVocabulary(level, vIdx, 'highlight', e.target.checked)} />
+                        Underline in article text
+                      </label>
                     </div>
                   ))}
                   <button type="button" className="btn btn-outline" style={{ marginTop: '10px' }} onClick={() => addVocabulary(level)}>+ Add Vocabulary</button>

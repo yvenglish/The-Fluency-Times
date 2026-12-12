@@ -5,6 +5,7 @@ import { useParams, Link, useLocation } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import WhatsAppCapture from '../WhatsAppCapture';
 import { useLanguage } from '../LanguageContext';
+import ArticleReading from './ArticleReading';
 
 function ArticleView() {
   const { id } = useParams();
@@ -213,18 +214,6 @@ function ArticleView() {
       
       <h1 className="article-title">{article.title}</h1>
 
-      {images.length > 0 && (
-        <div className="news-visual">
-          {images.length > 1 && (
-            <button className="carousel-btn left" onClick={prevImg}>&#10094;</button>
-          )}
-          <img src={images[currentImgIndex]} alt={article.title} className="news-visual-img" />
-          {images.length > 1 && (
-            <button className="carousel-btn right" onClick={nextImg}>&#10095;</button>
-          )}
-        </div>
-      )}
-
       <div className="article-tools">
         <div className="level-controls" role="group" aria-label={t.readingLevel}>
           <span className="reading-level-label" aria-hidden="true">{t.readingLevel}</span>
@@ -248,15 +237,28 @@ function ArticleView() {
         </div>
       </div>
 
-      <div className="article-text">
-        {levelData?.text?.trim().split(/\r?\n(?:[^\S\r\n]*\r?\n)+/).map((paragraph, index) => (
-          <p key={index}>{paragraph}</p>
-        ))}
-      </div>
+      {images.length > 0 && (
+        <div className="news-visual">
+          {images.length > 1 && (
+            <button className="carousel-btn left" onClick={prevImg}>&#10094;</button>
+          )}
+          <img src={images[currentImgIndex]} alt={article.title} className="news-visual-img" />
+          {images.length > 1 && (
+            <button className="carousel-btn right" onClick={nextImg}>&#10095;</button>
+          )}
+        </div>
+      )}
+
+      <ArticleReading
+        key={id + ':' + currentLevel}
+        text={levelData?.text}
+        vocabulary={levelData?.vocabulary}
+        hint="Toque nas expressões sublinhadas para ver a tradução."
+      />
 
       {levelData?.vocabulary && levelData.vocabulary.length > 0 && (
-        <div className="vocab-section">
-          <h3 className="vocab-title">{t.vocabTitle}</h3>
+        <section className="vocab-section" aria-labelledby="article-vocabulary-title">
+          <h2 id="article-vocabulary-title" className="vocab-title">{t.vocabTitle}</h2>
           <dl className="vocab-list">
             {levelData.vocabulary.map((v, i) => (
               <div key={i} className="vocab-item">
@@ -272,7 +274,7 @@ function ArticleView() {
               </div>
             ))}
           </dl>
-        </div>
+        </section>
       )}
 
       {levelData?.questions && levelData.questions.length > 0 && (
@@ -296,13 +298,16 @@ function ArticleView() {
                   }
                   
                   return (
-                    <div 
+                    <button
+                      type="button"
                       key={optIndex} 
                       className={className}
+                      aria-pressed={answers[qIndex] === optIndex}
+                      disabled={showResults}
                       onClick={() => handleOptionSelect(qIndex, optIndex)}
                     >
                       {opt}
-                    </div>
+                    </button>
                   );
                 })}
               </div>
