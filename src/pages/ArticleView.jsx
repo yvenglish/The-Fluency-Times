@@ -214,6 +214,18 @@ function ArticleView() {
       
       <h1 className="article-title">{article.title}</h1>
 
+      {images.length > 0 && (
+        <div className="news-visual">
+          {images.length > 1 && (
+            <button className="carousel-btn left" onClick={prevImg}>&#10094;</button>
+          )}
+          <img src={images[currentImgIndex]} alt={article.title} className="news-visual-img" />
+          {images.length > 1 && (
+            <button className="carousel-btn right" onClick={nextImg}>&#10095;</button>
+          )}
+        </div>
+      )}
+
       <div className="article-tools">
         <div className="level-controls" role="group" aria-label={t.readingLevel}>
           <span className="reading-level-label" aria-hidden="true">{t.readingLevel}</span>
@@ -236,18 +248,6 @@ function ArticleView() {
           </button>
         </div>
       </div>
-
-      {images.length > 0 && (
-        <div className="news-visual">
-          {images.length > 1 && (
-            <button className="carousel-btn left" onClick={prevImg}>&#10094;</button>
-          )}
-          <img src={images[currentImgIndex]} alt={article.title} className="news-visual-img" />
-          {images.length > 1 && (
-            <button className="carousel-btn right" onClick={nextImg}>&#10095;</button>
-          )}
-        </div>
-      )}
 
       <ArticleReading
         key={id + ':' + currentLevel}

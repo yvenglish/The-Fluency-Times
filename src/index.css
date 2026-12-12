@@ -699,12 +699,13 @@ body.theme-es .nav-links a:focus-visible {
 }
 
 .editorial-article .level-controls,
-body .editorial-article .audio-controls {
+.editorial-article .audio-controls {
   align-items: center;
   flex-wrap: wrap;
   gap: 0.4rem;
   padding: 0;
   margin: 0;
+  border: 0;
   background: transparent;
 }
 
@@ -915,13 +916,46 @@ body .editorial-article .audio-controls {
     padding-bottom: 3rem !important;
   }
 
+  .editorial-article .article-title {
+    font-size: clamp(1.9rem, 7.4vw, 2.65rem);
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+
+  .editorial-article .news-visual {
+    margin: 1rem 0 0;
+  }
+
+  .editorial-article .article-tools {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.7rem;
+    margin: 0.85rem 0 1.15rem;
+    padding: 0.75rem 0;
+  }
+
+  .editorial-article .level-controls {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .editorial-article .reading-level-label {
+    grid-column: 1 / -1;
+  }
+
   .editorial-article .audio-controls {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: stretch;
   }
 
+  .editorial-article .level-controls .btn,
   .editorial-article .audio-controls .btn {
-    flex: 1;
-    width: auto;
+    min-width: 0;
+    min-height: 44px;
+    padding-inline: 0.35rem;
+    font-size: 0.75rem;
+    line-height: 1.2;
   }
 
   .news-card {
