@@ -97,6 +97,7 @@ function ArticleView() {
     back: language === 'es' ? "← Volver a Noticias" : "← Back to News",
     source: language === 'es' ? "Fuente" : "Source",
     level: language === 'es' ? "Nivel" : "Level",
+    readingLevel: language === 'es' ? "Nivel de lectura" : "Reading level",
     playAudio: language === 'es' ? "Reproducir Audio" : "Play Audio",
     restartAudio: language === 'es' ? "Reiniciar Audio" : "Restart Audio",
     pause: language === 'es' ? "Pausar" : "Pause",
@@ -199,15 +200,15 @@ function ArticleView() {
       <Link to="/" style={{ color: 'var(--pur)', textDecoration: 'none', fontWeight: 600, display: 'inline-block', marginBottom: '1.5rem' }}>{t.back}</Link>
       
       <div className="article-meta">
+        {article.tags?.map(tag => (
+          <span key={tag} className="article-topic">{tag}</span>
+        ))}
         <span>{new Date(article.date || article.publishDate).toLocaleDateString(t.dateLocale)}</span>
         {article.source && (
           <span>
             • {t.source}: {article.sourceLink ? <a href={article.sourceLink} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--pur)', textDecoration: 'none' }}>{article.source}</a> : article.source}
           </span>
         )}
-        {article.tags && article.tags.map(tag => (
-          <span key={tag} className="tag-badge">{tag}</span>
-        ))}
       </div>
       
       <h1 className="article-title">{article.title}</h1>
@@ -224,46 +225,53 @@ function ArticleView() {
         </div>
       )}
 
-      <div className="level-controls">
-        {[1, 2, 3].map(level => (
-          <button 
-            key={level} 
-            className={`btn ${currentLevel === level ? 'btn-active' : 'btn-outline'}`}
-            onClick={() => setCurrentLevel(level)}
-          >
-            {t.level} {level}
+      <div className="article-tools">
+        <div className="level-controls" role="group" aria-label={t.readingLevel}>
+          <span className="reading-level-label" aria-hidden="true">{t.readingLevel}</span>
+          {[1, 2, 3].map(level => (
+            <button
+              key={level}
+              aria-pressed={currentLevel === level}
+              className={`btn ${currentLevel === level ? 'btn-active' : 'btn-outline'}`}
+              onClick={() => setCurrentLevel(level)}
+            >
+              {t.level} {level}
+            </button>
+          ))}
+        </div>
+
+        <div className="audio-controls">
+          <button className="btn" onClick={handleStartAudio}>{isPlaying ? t.restartAudio : t.playAudio}</button>
+          <button className="btn btn-outline" onClick={handlePauseResume} disabled={!isPlaying}>
+            {isPaused ? t.resume : t.pause}
           </button>
+        </div>
+      </div>
+
+      <div className="article-text">
+        {levelData?.text?.trim().split(/\r?\n(?:[^\S\r\n]*\r?\n)+/).map((paragraph, index) => (
+          <p key={index}>{paragraph}</p>
         ))}
-      </div>
-
-      <div className="audio-controls">
-        <button className="btn" onClick={handleStartAudio}>{isPlaying ? t.restartAudio : t.playAudio}</button>
-        <button className="btn btn-outline" onClick={handlePauseResume} disabled={!isPlaying}>
-          {isPaused ? t.resume : t.pause}
-        </button>
-      </div>
-
-      <div className="article-text serif-text" style={{ whiteSpace: 'pre-wrap', paddingBottom: '1rem' }}>
-        {levelData?.text}
       </div>
 
       {levelData?.vocabulary && levelData.vocabulary.length > 0 && (
         <div className="vocab-section">
           <h3 className="vocab-title">{t.vocabTitle}</h3>
-          <ul className="vocab-list">
+          <dl className="vocab-list">
             {levelData.vocabulary.map((v, i) => (
-              <li key={i} className="vocab-item">
-                <span 
+              <div key={i} className="vocab-item">
+                <dt><button
+                  type="button"
                   className="vocab-term" 
                   onClick={() => handleSpeakWord(v.term)}
                   title={language === 'es' ? "Escuchar pronunciación" : "Hear pronunciation"}
-                  style={{ cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '0.3rem' }}
                 >
                   {v.term} <span style={{ fontSize: '0.8em', opacity: 0.7 }}>🔊</span>
-                </span>: <span className="serif-text">{v.meaning}</span>
-              </li>
+                </button></dt>
+                <dd>{v.meaning}</dd>
+              </div>
             ))}
-          </ul>
+          </dl>
         </div>
       )}
 
