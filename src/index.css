@@ -620,6 +620,27 @@ body.theme-es .vocab-term {
   text-decoration: underline;
 }
 
+body.theme-es .nav-links {
+  border-color: var(--border-heavy);
+}
+
+body.theme-es .nav-links a {
+  color: var(--gold-light);
+  font-size: 0.8rem;
+}
+
+body.theme-es .nav-links a:hover,
+body.theme-es .nav-links a:focus-visible {
+  color: var(--gold);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+body.theme-es .nav-links a:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+}
+
 .editorial-article {
   max-width: 47rem;
   margin: clamp(1.3rem, 4vw, 2.8rem) auto 3rem;
