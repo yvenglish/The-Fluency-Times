@@ -348,7 +348,6 @@ textarea.form-control {
   line-height: 1.2;
   margin-bottom: 0.5rem;
   color: var(--text-main);
-  flex-grow: 1;
 }
 
 /* Mobile Responsiveness */
@@ -883,6 +882,7 @@ body.theme-es .nav-links a:focus-visible {
 }
 
 .news-card .news-visual {
+  margin: 0 0 1rem;
   transform: none;
 }
 
@@ -891,6 +891,9 @@ body.theme-es .nav-links a:focus-visible {
 }
 
 .news-card .news-visual-img {
+  display: block;
+  aspect-ratio: 16 / 9;
+  object-position: center 30%;
   border: 0;
   box-shadow: none;
 }
